@@ -489,9 +489,26 @@ does **not** conform.
 
 Workspace keys, in the roles above: `q w e r t s d g y x c v 0 1 2 3 4 5`.
 
-Directional keys outside the mode MAY additionally be bound globally; the current
-macOS configuration uses `ctrl-cmd-hjkl`. This is the one addition permitted, and
-it MUST NOT replace the in-mode bindings.
+### Global directional focus
+
+Directional focus (C3) MUST additionally be bound globally, outside the mode, so
+that switching windows never requires entering the mode first. This is the one
+global addition permitted, and it MUST NOT replace the in-mode bindings.
+
+| Platform | Binding |
+| --- | --- |
+| macOS | `ctrl-cmd-`*arrow* |
+| Windows, Linux | `ctrl-super-`*arrow* |
+
+The modifier is the same physical key on every platform — `cmd` on macOS,
+`super` (the Windows/Super key) on Windows and Linux — spelled per platform
+convention as in *Notation versus deviation*, below. Arrow keys, not `hjkl`, are
+used for this global binding.
+
+The global binding MUST behave exactly as C3 specifies, including crossing
+display boundaries per §3.2. It MUST NOT be extended to directional move (C4),
+workspace switching, or any other capability — only directional focus is bound
+outside the mode.
 
 ### Notation versus deviation
 
@@ -679,6 +696,12 @@ pass. Run with at least two displays attached unless stated otherwise.
 38. Compare the §5 table against the same table as implemented on another
     platform. Every row MUST match. Any difference MUST correspond to a documented
     platform reservation per §5, and MUST be the minimum substitution.
+48. With the mode **inactive**, press the global directional-focus binding
+    (`ctrl-cmd`-arrow on macOS, `ctrl-super`-arrow on Windows/Linux) in each of the
+    four directions. Focus MUST move exactly as C3 specifies, including across
+    display boundaries. It MUST NOT move a window, switch workspaces, or otherwise
+    alter state beyond focus. Then verify the in-mode `hjkl` directional-focus
+    binding still works unchanged.
 
 ### Rotate display contents (C12)
 

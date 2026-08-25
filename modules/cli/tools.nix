@@ -2,7 +2,6 @@
 {
 
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-    "claude-code"
     "terraform"
   ];
   home.packages = with pkgs; [
@@ -32,7 +31,6 @@
     jq # to apply JSON path on stdout
     xmlstarlet
     postgresql
-    claude-code
     entr
     bat
     qemu

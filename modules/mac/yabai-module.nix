@@ -58,16 +58,18 @@ let
   bindExit = keys: cmd: "${mode} < ${keys} : ${leaveMode}${cmd}";
 
   # Directional families. hjkl are vi directions; yabai names them by compass
-  # point. The resize handles are the reserved alt-hjkl binding.
+  # point. The resize handles are the reserved alt-hjkl binding. `arrow` is the
+  # skhd spelling of the physical arrow key, used only by the global (outside
+  # the mode) directional-focus binding in section 5.
   directions = [
-    { key = "h"; dir = "west"; resize = "left:-20:0"; }
-    { key = "j"; dir = "south"; resize = "bottom:0:20"; }
-    { key = "k"; dir = "north"; resize = "top:0:-20"; }
-    { key = "l"; dir = "east"; resize = "right:20:0"; }
+    { key = "h"; dir = "west"; resize = "left:-20:0"; arrow = "left"; }
+    { key = "j"; dir = "south"; resize = "bottom:0:20"; arrow = "down"; }
+    { key = "k"; dir = "north"; resize = "top:0:-20"; arrow = "up"; }
+    { key = "l"; dir = "east"; resize = "right:20:0"; arrow = "right"; }
   ];
 
   directionalBindings = lib.concatMapStringsSep "\n\n"
-    ({ key, dir, resize }: lib.concatStringsSep "\n" [
+    ({ key, dir, resize, ... }: lib.concatStringsSep "\n" [
       (bind key "wm-focus-dir ${dir}")
       (bindExit "ctrl - ${key}" "wm-focus-dir ${dir}")
       (bind "shift - ${key}" "wm-move-dir ${dir}")
@@ -78,7 +80,7 @@ let
     directions;
 
   globalDirectionalBindings = lib.concatMapStringsSep "\n"
-    ({ key, dir, ... }: "ctrl + cmd - ${key} : wm-focus-dir ${dir}")
+    ({ arrow, dir, ... }: "ctrl + cmd - ${arrow} : wm-focus-dir ${dir}")
     directions;
 
   workspaceBindings = lib.concatMapStringsSep "\n\n"
@@ -144,8 +146,9 @@ let
     disable_skhd < ctrl - 0x29 : skhd -k "ctrl - 0x2A" ; yabai -m config top_padding 5 bottom_padding 5 left_padding 5 right_padding 5 window_gap 15
 
     # ---------------------------------------------------------------------------
-    # Section 5 -- the one permitted addition: directional focus outside the mode.
-    # It does not replace the in-mode bindings.
+    # Section 5 -- global directional focus (C3), outside the mode: ctrl-cmd-arrow.
+    # This is the one permitted global addition; it does not replace the in-mode
+    # hjkl bindings and is not extended to directional move.
     # ---------------------------------------------------------------------------
     ${globalDirectionalBindings}
 

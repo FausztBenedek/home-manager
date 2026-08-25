@@ -12,6 +12,7 @@
     };
     home.sessionPath = [
       "${config.home.homeDirectory}/.rd/bin"
+      "${config.home.homeDirectory}/.local/bin/"
     ];
 
     home.packages = with pkgs; [

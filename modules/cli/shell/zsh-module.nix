@@ -24,6 +24,11 @@
       HM = lib.mkDefault "${self}";
     };
 
+    # Expose CLI helpers installed by Pi packages (e.g. pi-gsd-tools).
+    home.sessionPath = [
+      "${config.home.homeDirectory}/.pi/agent/npm/node_modules/.bin"
+    ];
+
     home.file = {
       ".zshrc.d/vi-cursor-setter.zsh".text = ''
         # Always starting with insert mode for each command line

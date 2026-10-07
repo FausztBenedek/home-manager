@@ -54,6 +54,8 @@ yabai -m signal --add event=display_moved action="wm-adapt"
 # ---------------------------------------------------------------------------
 yabai -m signal --add event=application_activated app="Omnissa Horizon Client" action="echo '{\"ChangeLayer\":{\"new\":\"in-vm\"}}' | nc -w1 localhost 15829"
 yabai -m signal --add event=application_deactivated app="Omnissa Horizon Client" action="echo '{\"ChangeLayer\":{\"new\":\"hu\"}}' | nc -w1 localhost 15829"
+yabai -m signal --add event=application_activated app="UTM" action="echo '{\"ChangeLayer\":{\"new\":\"in-vm\"}}' | nc -w1 localhost 15829"
+yabai -m signal --add event=application_deactivated app="UTM" action="echo '{\"ChangeLayer\":{\"new\":\"hu\"}}' | nc -w1 localhost 15829"
 
 # Register any newly seen display, re-home existing panes and show the active
 # workspace. Harmless before the first `wm-reconcile`, when there are no panes yet.

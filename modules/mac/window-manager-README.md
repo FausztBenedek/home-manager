@@ -57,7 +57,7 @@ conformance item 38.
 | Toggle split direction | `i` / `ctrl-i` | same | `yabai -m window --toggle split` |
 | Balance panes | `shift-7` | `shift - 0x1A` | `yabai -m space --balance` |
 | Resize | `alt-h/j/k/l` | same | `yabai -m window --resize …` |
-| Directional focus, globally | `ctrl-cmd-`*arrow* | `left`/`down`/`up`/`right` | `wm-focus-dir …` — the one addition section 5 permits |
+| Directional focus, globally | `ctrl-cmd-h/j/k/l` | `h`/`j`/`k`/`l` | `wm-focus-dir …` — the one addition section 5 permits |
 
 Each of these is bound twice. Section 5 names one half of the pair — `ctrl-9` for
 stickiness, bare `f`, `z` and `o` for the rest — and C1 requires the other, so

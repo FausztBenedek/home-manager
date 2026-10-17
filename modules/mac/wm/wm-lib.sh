@@ -243,9 +243,18 @@ wm_relabel_panes() {
 # is not loaded we fall back to `space --focus`, which also moves focus, so the
 # caller's final focus step still lands correctly -- it just flickers.
 wm_show_pane() {
-  local idx=$1 label=$2
-  yabai -m display "$idx" --space "$label" >/dev/null 2>&1 && return 0
-  yabai -m space --focus "$label" >/dev/null 2>&1
+  local display_idx=$1 label=$2 space_idx
+  # `display --space` consumes a space index, not its yabai label. Resolve the
+  # label immediately before switching because mission-control indices shift.
+  space_idx=$(yabai -m query --spaces 2>/dev/null \
+    | jq -r --arg label "$label" '.[] | select(.label == $label) | .index' \
+    | head -n 1)
+  [ -n "$space_idx" ] || {
+    wm_log "wm: pane '$label' not found; run wm-reconcile"
+    return 1
+  }
+  yabai -m display "$display_idx" --space "$space_idx" >/dev/null 2>&1 && return 0
+  yabai -m space --focus "$space_idx" >/dev/null 2>&1
 }
 
 # C2 -- paired workspace switching.

@@ -497,13 +497,13 @@ global addition permitted, and it MUST NOT replace the in-mode bindings.
 
 | Platform | Binding |
 | --- | --- |
-| macOS | `ctrl-cmd-`*arrow* |
-| Windows, Linux | `ctrl-super-`*arrow* |
+| macOS | `ctrl-cmd-h/j/k/l` |
+| Windows, Linux | `ctrl-super-h/j/k/l` |
 
 The modifier is the same physical key on every platform — `cmd` on macOS,
 `super` (the Windows/Super key) on Windows and Linux — spelled per platform
-convention as in *Notation versus deviation*, below. Arrow keys, not `hjkl`, are
-used for this global binding.
+convention as in *Notation versus deviation*, below. `hjkl` keys are used for
+this global binding.
 
 The global binding MUST behave exactly as C3 specifies, including crossing
 display boundaries per §3.2. It MUST NOT be extended to directional move (C4),

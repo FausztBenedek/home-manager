@@ -6,11 +6,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1791987908,
-        "narHash": "sha256-yP+2EGZyxPPQA47/3y+0RHWS8QbpVU+yuVeK/OF13Xg=",
+        "lastModified": 1792225686,
+        "narHash": "sha256-8ZkK+WDfk8o9RhPlD/jfmCWMuS1Gr8a73Yd587fKoro=",
         "owner": "FausztBenedek",
         "repo": "nvim-flake",
-        "rev": "d7e7cbae70dba23c13d6a269584946e734f60126",
+        "rev": "64792f6f83adbb3df434a4b45ff9605f49ed84e2",
         "type": "github"
       },
       "original": {

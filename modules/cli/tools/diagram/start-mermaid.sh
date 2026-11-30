@@ -18,8 +18,8 @@ command -v fswatch &>/dev/null || {
 }
 
 MMD_FILE="$(cd "$(dirname "$MMD_FILE")" && pwd)/$(basename "$MMD_FILE")"
-SVG_FILE="${MMD_FILE%.mmd}.svg"
-HTML_FILE="${MMD_FILE%.mmd}.html"
+SVG_FILE="${MMD_FILE%.*}.svg"
+HTML_FILE="${MMD_FILE%.*}.html"
 
 render() {
 	echo "⟳  Rendering…"

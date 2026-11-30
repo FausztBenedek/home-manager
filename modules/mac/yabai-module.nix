@@ -280,6 +280,16 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    # yabai and skhd are installed with Homebrew (/opt/homebrew/bin); only their
+    # configuration (yabairc, skhdrc, the wm-* helpers) comes from home-manager.
+    #
+    # After every `brew upgrade yabai` the scripting addition goes stale and
+    # workspace switching then only works on the focused display. Fix:
+    #   sudo yabai --uninstall-sa; sudo yabai --load-sa   (--load-sa also installs)
+    #   echo "$USER ALL=(root) NOPASSWD: sha256:$(shasum -a 256 /opt/homebrew/bin/yabai | cut -d' ' -f1) /opt/homebrew/bin/yabai --load-sa" \
+    #     | sudo tee /etc/sudoers.d/yabai
+    #   yabai --restart-service
+    #
     # Setup:
     # sudo nvram boot-args=-arm64e_preview_abi
     # skhd --install-service

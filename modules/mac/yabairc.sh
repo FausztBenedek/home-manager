@@ -5,14 +5,21 @@
 # it will be able to run the command without password
 # See https://github.com/koekeishiya/yabai/wiki/Installing-yabai-(latest-release)#configure-scripting-addition
 
-yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
-sudo yabai --load-sa
+# The scripting addition is what lets `yabai -m display N --space` switch the
+# visible space on a display other than the focused one (wm-workspace-focus
+# depends on it). It must match the installed yabai version: after every
+# `brew upgrade yabai` run
+#   sudo yabai --uninstall-sa; sudo yabai --load-sa   (--load-sa also installs)
+# and refresh the sha256 in /etc/sudoers.d/yabai. See yabai-module.nix.
+# Loading is non-interactive and fails loudly instead of silently.
+yabai -m signal --add event=dock_did_restart action="sudo -n /opt/homebrew/bin/yabai --load-sa || echo 'yabai: --load-sa failed (stale scripting addition or sudoers hash?)' >&2"
+sudo -n /opt/homebrew/bin/yabai --load-sa || echo "yabai: --load-sa failed (stale scripting addition or sudoers hash?)" >&2
 
 yabai -m config layout bsp
 
 # Gap, padding and border dimensions are out of scope per section 7 of the spec.
 # This is repeated in the generated skhdrc when leaving the gaps-off mode.
-yabai -m config top_padding 5 config bottom_padding 5 config left_padding 5 config right_padding 5 config window_gap 15
+yabai -m config top_padding 5 bottom_padding 5 left_padding 5 right_padding 5 window_gap 15
 
 # set focus follows mouse mode (default: off, options: off, autoraise, autofocus)
 yabai -m config focus_follows_mouse autoraise

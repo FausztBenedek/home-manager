@@ -254,6 +254,9 @@ wm_show_pane() {
     return 1
   }
   yabai -m display "$display_idx" --space "$space_idx" >/dev/null 2>&1 && return 0
+  # Without a loaded scripting addition only the focused display switches, so say
+  # so rather than failing silently.
+  wm_log "wm: 'display $display_idx --space $space_idx' failed (scripting addition not loaded?); falling back to 'space --focus'"
   yabai -m space --focus "$space_idx" >/dev/null 2>&1
 }
 

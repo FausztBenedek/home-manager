@@ -25,6 +25,7 @@ $java\
 $kotlin\
 $haskell\
 $python\
+$nix_shell\
 [](fg:color_aqua bg:color_bg1)\
 $time\
 [](fg:color_bg1)\
@@ -100,6 +101,8 @@ style             = "fg:color_fg0 bg:color_blue"
 format            = "[   $path ]($style)"
 truncation_length = 5
 truncation_symbol = "…/"
+read_only         = " 󰌾"
+home_symbol       = "󰋜"
 
 [directory.substitutions]
 "Documents" = "󰈙 "
@@ -107,6 +110,8 @@ truncation_symbol = "…/"
 "Music"     = "󰝚 "
 "Pictures"  = " "
 "Developer" = "󰲋 "
+"code"      = "󰅩 "
+".config"   = " "
 
 [git_branch]
 symbol = ""
@@ -114,8 +119,8 @@ style  = "bg:color_yellow fg:color_fg1"
 format = '[ $symbol $branch ]($style)'
 
 [git_status]
-style  = "bg:color_yellow fg:color_fg1"
-format = '[($all_status$ahead_behind )]($style)'
+style      = "bg:color_yellow fg:color_fg1"
+format     = '[($all_status$ahead_behind )]($style)'
 
 [nodejs]
 symbol = ""
@@ -177,8 +182,8 @@ style = 'bold blue'
 
 [character]
 disabled                  = false
-success_symbol            = '[](bold fg:color_green)'
-error_symbol              = '[](bold fg:color_red)'
+success_symbol            = '[](bold fg:color_green)'
+error_symbol              = '[](bold fg:color_red)'
 vimcmd_symbol             = '[](bold fg:color_green)'
 vimcmd_replace_one_symbol = '[](bold fg:color_purple)'
 vimcmd_replace_symbol     = '[](bold fg:color_purple)'

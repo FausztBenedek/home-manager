@@ -128,6 +128,14 @@
           bindkey -M vicmd '^R' fzf_history_search
           bindkey -M viins '^R' fzf_history_search
 
+          # zsh-vi-mode initializes lazily (on the first prompt) and resets the viins/vicmd
+          # keymaps, which drops the binding above. Re-apply it once the plugin is done.
+          function zvm_after_init() {
+            bindkey -M emacs '^R' fzf_history_search
+            bindkey -M vicmd '^R' fzf_history_search
+            bindkey -M viins '^R' fzf_history_search
+          }
+
           # Edit line in vim with ctrl-x then ctrl-e:
           bindkey -M emacs '^x^e' edit-command-line
           bindkey -M vicmd '^x^e' edit-command-line
